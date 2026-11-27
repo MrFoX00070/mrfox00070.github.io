@@ -99,6 +99,12 @@ mypage               (Status: 302) [Size: 0] [--> /login?redirect=%2Fmypage]
 
 MBSD提供したＶＭのOVAをKaliにマウントし、展開した所、ファイルがLUKSの暗号されていると分かりました。
 
+
+
+![ディスクのパーティション調査]({{ '/assets/writeups/mbsdcc-2026/screenshots/reverse-engineering-disk.jpg' | relative_url }})
+
+![VMのマウント]({{ '/assets/writeups/mbsdcc-2026/screenshots/reverse-engineering-mount.jpg' | relative_url }})
+
 ## ５．脆弱性診断
 
 
@@ -135,6 +141,12 @@ CWE: CWE-862 and CWE-639
 
 認証していない状態でも問い合わせ一覧と問い合わせ詳細にアクセスでき、名前・メールアドレス・件名・本文・送信日時・返信状態等が閲覧できました。この情報が第三者にフィッシングメールに使われる恐れがあります。
 
+
+
+
+![問い合わせ詳細]({{ '/assets/writeups/mbsdcc-2026/screenshots/contact-detail.jpg' | relative_url }})
+
+![未認証でのHTTPレスポンス]({{ '/assets/writeups/mbsdcc-2026/screenshots/contact-response.jpg' | relative_url }})
 
 対策：
 
@@ -210,6 +222,12 @@ CWE : 　―
 Mailpitで確認した送信元「HACK STYLING &lt;noreply@hack-styling.test&gt;」を手掛かりに管理者識別子を推測し、パスワード再設定による確認も試みたが成功しなかった。その後、mbsd・hack-styling.test・Adminの文字列を組み合わせた約2,500件の候補リストを外部サービスで生成し、Burp Intruderで試行した。辞書攻撃の保存画像では、Burp Intruderの試行番号38に対しHTTP 302 FoundおよびLocation: /admin/dashboardが記録され、周辺の複数候補はHTTP 403だった。管理者ダッシュボードへの遷移と実際の管理機能の使用も確認した。一方、画像は実行履歴の一部であり、全試行の記録は保存されていない。約400件という総試行回数は検証者の概数で、正確な総数や試行制限の詳細は未確認である。
 
 
+
+
+![管理者ログインの成功レスポンス]({{ '/assets/writeups/mbsdcc-2026/screenshots/admin-login.jpg' | relative_url }})
+
+![管理者ダッシュボード]({{ '/assets/writeups/mbsdcc-2026/screenshots/admin-dashboard.jpg' | relative_url }})
+
 対策：
 
 - 強固なパスワードを使用する。
@@ -234,6 +252,12 @@ CWE : CWE-1284
 
 口コミ評価は画面上では通常1～5の範囲で扱われるが、HTTPリクエストのratingを5,000,000または-5,000,000へ書き換えると保存され、施設詳細画面の平均評価がそれぞれ1666669.3または-1666664.0の異常な数値になった。ホーム画面への反映も観測した。
 
+
+
+
+![正の評価値の操作]({{ '/assets/writeups/mbsdcc-2026/screenshots/rating-positive-ja.jpg' | relative_url }})
+
+![負の評価値の操作]({{ '/assets/writeups/mbsdcc-2026/screenshots/rating-negative-ja.jpg' | relative_url }})
 
 対策：
 

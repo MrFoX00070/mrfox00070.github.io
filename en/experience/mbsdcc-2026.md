@@ -100,6 +100,12 @@ mypage               (Status: 302) [Size: 0] [--> /login?redirect=%2Fmypage]
 ### 4.1 Reverse engineering
 
 
+
+
+![Disk partition inspection]({{ '/assets/writeups/mbsdcc-2026/screenshots/reverse-engineering-disk.jpg' | relative_url }})
+
+![VM mount attempt]({{ '/assets/writeups/mbsdcc-2026/screenshots/reverse-engineering-mount.jpg' | relative_url }})
+
 The system was encrypted with 2 LUKS keys.
 
 ## 5.Vulnerability Discovery
@@ -142,6 +148,12 @@ Explanation:
 Unauthenticated users can access private information. Name, email address, and attached files. This information potentially  can be used by a third party person for phishing mails.
 
 
+
+
+![Contact details]({{ '/assets/writeups/mbsdcc-2026/screenshots/contact-detail.jpg' | relative_url }})
+
+![Unauthenticated HTTP response]({{ '/assets/writeups/mbsdcc-2026/screenshots/contact-response.jpg' | relative_url }})
+
 How to fix:
 
 
@@ -161,6 +173,12 @@ Explanation and how to fix :
 
 The solution are the same as written above
 
+
+
+![Receipt 2]({{ '/assets/writeups/mbsdcc-2026/screenshots/receipt-2.jpg' | relative_url }})
+
+![Receipt 7]({{ '/assets/writeups/mbsdcc-2026/screenshots/receipt-7.jpg' | relative_url }})
+
 ### 5.2 XSS
 
 
@@ -178,6 +196,12 @@ CVSS score : Medium 5.3
 
 CWE : CWE-79
 
+
+
+
+![Review input]({{ '/assets/writeups/mbsdcc-2026/screenshots/xss-review.jpg' | relative_url }})
+
+![JavaScript console output]({{ '/assets/writeups/mbsdcc-2026/screenshots/xss-console.jpg' | relative_url }})
 
 Explanation:
 
@@ -213,6 +237,12 @@ Using information from Mailpit, I generated a custom wordlist of around 2,500 pa
 As an admin, I was able to access users' personal information and booking history, delete a test review and reply to support messages.
 
 
+
+
+![Successful admin login response]({{ '/assets/writeups/mbsdcc-2026/screenshots/admin-login.jpg' | relative_url }})
+
+![Admin dashboard]({{ '/assets/writeups/mbsdcc-2026/screenshots/admin-dashboard.jpg' | relative_url }})
+
 How to fix:
 
 - Use stronger passwords.
@@ -237,6 +267,12 @@ Explanation:
 
 By changing the rating parameter in Burp Suite Repeater to 5000000 or -5000000, I was able to manipulate the average rating of the facility.
 
+
+
+
+![Positive rating manipulation]({{ '/assets/writeups/mbsdcc-2026/screenshots/rating-positive.jpg' | relative_url }})
+
+![Negative rating manipulation]({{ '/assets/writeups/mbsdcc-2026/screenshots/rating-negative.jpg' | relative_url }})
 
 How to fix:
 
