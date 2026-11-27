@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% assign current_lang = page.lang %}
+<div class="breadcrumbs"><a href="{{ '/' | append: current_lang | append: '/' | relative_url }}">Home</a><span>/</span><a href="{{ '/' | append: current_lang | append: '/experience/' | relative_url }}">Experience</a><span>/</span><span>{{ page.title }}</span></div>
+<article class="post-article">
+  <div class="eyebrow"><span class="eyebrow-line"></span> WRITE-UP</div>
+  <h1>{{ page.title }}</h1>
+  <div class="post-body">{{ content }}</div>
+  <a class="back-link" href="{{ '/' | append: current_lang | append: '/experience/' | relative_url }}">← Experience</a>
+</article>
