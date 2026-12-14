@@ -11,203 +11,83 @@ description: "OSINT — three solved challenges: Cloud Atlas, Brick by Brick and
 tags: [OSINT, CTF]
 ---
 
-<h2>1. Introduction</h2>
-
+<div class="report-layout"><aside class="report-sidebar"><nav class="report-toc" aria-label="Table of contents"><div class="report-toc-title">Contents</div><a class="toc-level-2" href="#introduction">1. Introduction</a><a class="toc-level-2" href="#solved-challenges">2. Solved Challenges</a><a class="toc-level-3" href="#cloud-atlas">2.1 Cloud Atlas</a><a class="toc-level-4" href="#cloud-investigation">2.1.1 Investigation Approach</a><a class="toc-level-4" href="#cloud-result">2.1.2 Final Result</a><a class="toc-level-3" href="#brick-by-brick">2.2 Brick by Brick</a><a class="toc-level-4" href="#brick-investigation">2.2.1 Investigation Approach</a><a class="toc-level-4" href="#brick-failed">2.2.2 Failed Attempt</a><a class="toc-level-4" href="#brick-result">2.2.3 Final Result</a><a class="toc-level-3" href="#golden-leaf">2.3 Golden Leaf</a><a class="toc-level-4" href="#golden-investigation">2.3.1 Investigation Approach</a><a class="toc-level-4" href="#golden-result">2.3.2 Final Result</a><a class="toc-level-2" href="#conclusion">3. Conclusion and Lessons Learned</a></nav></aside><div class="report-content"><h2 id="introduction" class="report-heading"><span>1.</span> Introduction</h2>
 <p>The ‘niteCTF 2026’ provided high quality challenges. In this CTF, players had a chance to solve challenges from topics below.</p>
-
-<p>Artificial Intelligence(0/3)</p>
-
-<p>Binary Exploitation(0/9)</p>
-
-<p>Cryptography(0/6)</p>
-
-<p>DFIR(0/5)</p>
-
-<p>Hardware Security(0/2)</p>
-
-<p>KoTH(0/2)</p>
-
-<p>Miscellaneous(0/2)</p>
-
-<p>OSINT(3/10)</p>
-
-<p>Reverse Engineering(0/7)</p>
-
-<p>Web Exploitation(0/9)</p>
-
-<p>Web3(0/3)</p>
-
-<h2>2. Solved Challenges</h2>
-
+<ul class="report-categories"><li class=""><span>Artificial Intelligence</span><strong>0/3</strong></li><li class=""><span>Binary Exploitation</span><strong>0/9</strong></li><li class=""><span>Cryptography</span><strong>0/6</strong></li><li class=""><span>DFIR</span><strong>0/5</strong></li><li class=""><span>Hardware Security</span><strong>0/2</strong></li><li class=""><span>KoTH</span><strong>0/2</strong></li><li class=""><span>Miscellaneous</span><strong>0/2</strong></li><li class="category-solved"><span>OSINT</span><strong>3/10</strong></li><li class=""><span>Reverse Engineering</span><strong>0/7</strong></li><li class=""><span>Web Exploitation</span><strong>0/9</strong></li><li class=""><span>Web3</span><strong>0/3</strong></li></ul>
+<h2 id="solved-challenges" class="report-heading"><span>2.</span> Solved Challenges</h2>
 <p>I managed to solve 3 of the 10 challenges of OSINT. Each one required a different approach from the player.</p>
-
-<h3>2.1 Cloud Atlas</h3>
-
+<section class="report-challenge" aria-labelledby="cloud-atlas">
+<h3 id="cloud-atlas" class="report-heading"><span>2.1</span> Cloud Atlas</h3>
 <p>The challenge starts from here.</p>
-
-<div class="challenge-panorama" data-panorama-src="{{ '/assets/panoramas/cloud-atlas.jpg' | relative_url }}" data-panorama-title="Cloud Atlas" data-panorama-source="Google Street View"><button class="btn btn-subtle panorama-load" type="button">View 360° panorama</button><noscript><img src="{{ '/assets/panoramas/cloud-atlas.jpg' | relative_url }}" alt="Cloud Atlas panorama"></noscript></div>
-<p class="panorama-credit">Source: Google Street View</p>
-
-<h4>2.1.1 Investigation Approach</h4>
-
+<figure class="report-panorama"><div class="challenge-panorama" data-panorama-src="/assets/panoramas/cloud-atlas.jpg" data-panorama-title="Cloud Atlas" data-panorama-source="Google Street View"><img class="panorama-preview" src="/assets/panoramas/cloud-atlas.jpg" loading="lazy" alt="" aria-hidden="true"><button class="btn btn-subtle panorama-load" type="button"><span aria-hidden="true">↻</span> View 360° panorama</button><noscript><p>Enable JavaScript to explore the panorama.</p></noscript></div><figcaption><span>Drag to look around · Scroll to zoom</span><span>Source: Google Street View</span></figcaption></figure>
+<h4 id="cloud-investigation" class="report-heading"><span>2.1.1</span> Investigation Approach</h4>
 <p>Before starting to look for a place from challenge, I recommend looking closely at the image. We need to clarify what we see, what we can use as a source of information to identify the place provided in the challenge. The big lead to the solution was Image #2</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/01.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/01.jpg' | relative_url }}" alt="Investigation screenshot 1" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #1</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/02.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/02.jpg' | relative_url }}" alt="Investigation screenshot 2" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #2</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/03.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/03.jpg' | relative_url }}" alt="Investigation screenshot 3" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #3</p>
-
+<figure class="report-figure "><a href="/assets/nitectf2026/annotated-01.jpg" data-zoom><img src="/assets/nitectf2026/annotated-01.jpg" width="1342" height="608" loading="lazy" decoding="async" alt="Image #1"></a><figcaption>Image #1</figcaption></figure>
+<figure class="report-figure "><a href="/assets/nitectf2026/annotated-02.jpg" data-zoom><img src="/assets/nitectf2026/annotated-02.jpg" width="1338" height="618" loading="lazy" decoding="async" alt="Image #2"></a><figcaption>Image #2</figcaption></figure>
+<figure class="report-figure "><a href="/assets/nitectf2026/03.jpg" data-zoom><img src="/assets/nitectf2026/03.jpg" width="1911" height="874" loading="lazy" decoding="async" alt="Image #3"></a><figcaption>Image #3</figcaption></figure>
 <p>If we use RIS (reverse image search) on the Image #2, we are able to find more information about place which we should find.</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/04.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/04.jpg' | relative_url }}" alt="Investigation screenshot 4" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #4</p>
-
+<figure class="report-figure report-search-shot"><a href="/assets/nitectf2026/annotated-04.jpg" data-zoom><img src="/assets/nitectf2026/annotated-04.jpg" width="941" height="695" loading="lazy" decoding="async" alt="Image #4"></a><figcaption>Image #4</figcaption></figure>
 <p>By using RIS we found an IG account that had an image that looked like ours from the challenge.I recommend looking in account, for post(Image #4), there we should check account posts(Image #5)</p>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/05.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/05.jpg' | relative_url }}" alt="Investigation screenshot 5" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/06.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/06.jpg' | relative_url }}" alt="Investigation screenshot 6" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/07.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/07.jpg' | relative_url }}" alt="Investigation screenshot 7" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #5 &nbsp; Image #6 &nbsp; Image #7</p>
-
+<div class="report-figures report-triptych"><figure class="report-figure "><a href="/assets/nitectf2026/05.jpg" data-zoom><img src="/assets/nitectf2026/05.jpg" width="361" height="468" loading="lazy" decoding="async" alt="Image #5"></a><figcaption>Image #5</figcaption></figure><figure class="report-figure "><a href="/assets/nitectf2026/06.jpg" data-zoom><img src="/assets/nitectf2026/06.jpg" width="809" height="453" loading="lazy" decoding="async" alt="Image #6"></a><figcaption>Image #6</figcaption></figure><figure class="report-figure "><a href="/assets/nitectf2026/07.jpg" data-zoom><img src="/assets/nitectf2026/07.jpg" width="1172" height="748" loading="lazy" decoding="async" alt="Image #7"></a><figcaption>Image #7</figcaption></figure></div>
 <p>The picture with flags is the big lead to the place, what we are searching for. I recommend checking Image #1, Image #2. Image #2 helps us to understand that pictures captured are close to our challenge. From here I used RIS again on the Image #6  with flags and  used information from Image #7. That’s how we were able to identify that place belongs to Mechuka / Menchuka (observation platform, observation area)</p>
-
 <p>From here I recommend using post (Image #5 ). We are able to see how they moved through the video with them. From here, we can walk through Mechuka, just remember about our check points(Image #1 and Image #2)</p>
-
 <p>If you did everything right you should be able to find the places from our challenge.</p>
-
-<h4>2.1.2 Final Result</h4>
-
-<p>Here are the coordinates: 28°36'48.11&quot;N 94°07'08.22&quot;E</p>
-
-<h3>2.2 Brick by Brick</h3>
-
+<div class="report-result">
+<h4 id="cloud-result" class="report-heading"><span>2.1.2</span> Final Result</h4>
+<p class="result-value">Here are the coordinates: 28°36&#x27;48.11&quot;N 94°07&#x27;08.22&quot;E</p>
+</div>
+</section>
+<section class="report-challenge" aria-labelledby="brick-by-brick">
+<h3 id="brick-by-brick" class="report-heading"><span>2.2</span> Brick by Brick</h3>
 <p>The challenge starts from here.</p>
-
-<div class="challenge-panorama" data-panorama-src="{{ '/assets/panoramas/brick-by-brick.jpg' | relative_url }}" data-panorama-title="Brick by Brick" data-panorama-source="Google Street View"><button class="btn btn-subtle panorama-load" type="button">View 360° panorama</button><noscript><img src="{{ '/assets/panoramas/brick-by-brick.jpg' | relative_url }}" alt="Brick by Brick panorama"></noscript></div>
-<p class="panorama-credit">Source: Google Street View</p>
-
-<h4>2.2.1 Investigation Approach</h4>
-
+<figure class="report-panorama"><div class="challenge-panorama" data-panorama-src="/assets/panoramas/brick-by-brick.jpg" data-panorama-title="Brick by Brick" data-panorama-source="Google Street View"><img class="panorama-preview" src="/assets/panoramas/brick-by-brick.jpg" loading="lazy" alt="" aria-hidden="true"><button class="btn btn-subtle panorama-load" type="button"><span aria-hidden="true">↻</span> View 360° panorama</button><noscript><p>Enable JavaScript to explore the panorama.</p></noscript></div><figcaption><span>Drag to look around · Scroll to zoom</span><span>Source: Google Street View</span></figcaption></figure>
+<h4 id="brick-investigation" class="report-heading"><span>2.2.1</span> Investigation Approach</h4>
 <p>I recommend looking closely at our image. We should ask ourselves ‘What we can use to identify this place ?‘</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/08.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/08.jpg' | relative_url }}" alt="Investigation screenshot 8" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #1</p>
-
+<figure class="report-figure "><a href="/assets/nitectf2026/08.jpg" data-zoom><img src="/assets/nitectf2026/08.jpg" width="1906" height="867" loading="lazy" decoding="async" alt="Image #1"></a><figcaption>Image #1</figcaption></figure>
 <p>Here are important clues to identify this place. The flag pole(Image #2), we can check red and white flags. The flag looks like the Peru flag.  And there is word ‘Kantina’ on the track, so it might be Peru.</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/09.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/09.jpg' | relative_url }}" alt="Investigation screenshot 9" loading="lazy" decoding="async"></a></div>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/10.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/10.jpg' | relative_url }}" alt="Investigation screenshot 10" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/11.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/11.jpg' | relative_url }}" alt="Investigation screenshot 11" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #2 &nbsp; Image #3</p>
-
+<figure class="report-figure report-small"><a href="/assets/nitectf2026/09.jpg" data-zoom><img src="/assets/nitectf2026/09.jpg" width="602" height="312" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure>
+<div class="report-figures report-detail-wide"><figure class="report-figure "><a href="/assets/nitectf2026/10.jpg" data-zoom><img src="/assets/nitectf2026/10.jpg" width="106" height="200" loading="lazy" decoding="async" alt="Image #2"></a><figcaption>Image #2</figcaption></figure><figure class="report-figure "><a href="/assets/nitectf2026/annotated-11.jpg" data-zoom><img src="/assets/nitectf2026/annotated-11.jpg" width="927" height="276" loading="lazy" decoding="async" alt="Image #3"></a><figcaption>Image #3</figcaption></figure></div>
 <p>Next, take a look at surroundings(Image #3) Now we can think that this place is between mountains or two big hills.</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/12.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/12.jpg' | relative_url }}" alt="Investigation screenshot 12" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #4</p>
-
-<p>Now I'm sure it’s between two valleys or  small mountains(Image #4)</p>
-
+<figure class="report-figure "><a href="/assets/nitectf2026/annotated-12.jpg" data-zoom><img src="/assets/nitectf2026/annotated-12.jpg" width="1170" height="378" loading="lazy" decoding="async" alt="Image #4"></a><figcaption>Image #4</figcaption></figure>
+<p>Now I&#x27;m sure it’s between two valleys or  small mountains(Image #4)</p>
 <p>Last thing we should check. Is our compass. It will help us to understand in which direction we should look.</p>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/13.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/13.jpg' | relative_url }}" alt="Investigation screenshot 13" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/14.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/14.jpg' | relative_url }}" alt="Investigation screenshot 14" loading="lazy" decoding="async"></a></div>
-
-<p class="image-caption">Image #5  Image #6</p>
-
+<div class="report-figures report-icon-pair"><figure class="report-figure "><a href="/assets/nitectf2026/13.jpg" data-zoom><img src="/assets/nitectf2026/13.jpg" width="91" height="73" loading="lazy" decoding="async" alt="Image #5"></a><figcaption>Image #5</figcaption></figure><figure class="report-figure "><a href="/assets/nitectf2026/14.jpg" data-zoom><img src="/assets/nitectf2026/14.jpg" width="87" height="95" loading="lazy" decoding="async" alt="Image #6"></a><figcaption>Image #6</figcaption></figure></div>
 <p>When we look forward (Image #5) and back (Image #6 ) we can estimate that we are between West and East.</p>
-
 <p>From now we should estimate the area of searching, based on the information what we had.</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/15.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/15.jpg' | relative_url }}" alt="Investigation screenshot 15" loading="lazy" decoding="async"></a></div>
-
+<figure class="report-figure report-map"><a href="/assets/nitectf2026/annotated-15.jpg" data-zoom><img src="/assets/nitectf2026/annotated-15.jpg" width="1194" height="835" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure>
 <p>Yes, the area of searching is huge. But if we look close you will see the huge gap between mountains.</p>
-
-<p>I manually checked the possible locations by comparing the surrounding terrain and mountain shapes with the original image. This approach was quite time-consuming, and I'm sure there is a more efficient way to solve this challenge. However, it helped me identify the correct location.</p>
-
-<h4>2.2.2 Failed Attempt</h4>
-
+<p>I manually checked the possible locations by comparing the surrounding terrain and mountain shapes with the original image. This approach was quite time-consuming, and I&#x27;m sure there is a more efficient way to solve this challenge. However, it helped me identify the correct location.</p>
+<h4 id="brick-failed" class="report-heading"><span>2.2.2</span> Failed Attempt</h4>
 <p>Here I tried to use a utility meter to identify the area. Unfortunately, it didn’t help me.</p>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/16.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/16.jpg' | relative_url }}" alt="Investigation screenshot 16" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/17.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/17.jpg' | relative_url }}" alt="Investigation screenshot 17" loading="lazy" decoding="async"></a></div>
-
-<p>I just identified that this very old meter might have been used in 1990-2000. I tried to use the number on the utility meter, but I got a Bad Request on the web site(https://www.luzdelsur.pe/ ).</p>
-
-<h4>2.2.3 Final Result</h4>
-
-<p>Here are the coordinates:  12°31'32.07&quot;S 76°32'35.53&quot;W</p>
-
-<h3>2.3 Golden Leaf</h3>
-
+<div class="report-figures report-meter-pair"><figure class="report-figure "><a href="/assets/nitectf2026/16.jpg" data-zoom><img src="/assets/nitectf2026/16.jpg" width="296" height="441" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/17.jpg" data-zoom><img src="/assets/nitectf2026/17.jpg" width="161" height="326" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure></div>
+<p>I just identified that this very old meter might have been used in 1990-2000. I tried to use the number on the utility meter, but I got a Bad Request on the web site(<a href="https://www.luzdelsur.pe/" target="_blank" rel="noopener">https://www.luzdelsur.pe/</a> ).</p>
+<div class="report-result">
+<h4 id="brick-result" class="report-heading"><span>2.2.3</span> Final Result</h4>
+<p class="result-value">Here are the coordinates:  12°31&#x27;32.07&quot;S 76°32&#x27;35.53&quot;W</p>
+</div>
+</section>
+<section class="report-challenge" aria-labelledby="golden-leaf">
+<h3 id="golden-leaf" class="report-heading"><span>2.3</span> Golden Leaf</h3>
 <p>The challenge starts from here.</p>
-
-<div class="challenge-panorama" data-panorama-src="{{ '/assets/panoramas/golden-leaf.jpg' | relative_url }}" data-panorama-title="Golden Leaf" data-panorama-source="Baidu Maps"><button class="btn btn-subtle panorama-load" type="button">View 360° panorama</button><noscript><img src="{{ '/assets/panoramas/golden-leaf.jpg' | relative_url }}" alt="Golden Leaf panorama"></noscript></div>
-<p class="panorama-credit">Source: Baidu Maps</p>
-
-<h4>2.3.1 Investigation Approach</h4>
-
-<p>Here I tried to use the store's name as a key to find the place. If you take a close look, you will notice that it is not Google Maps, it is Baidu Maps. That means that we should use it to solve this challenge.</p>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/18.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/18.jpg' | relative_url }}" alt="Investigation screenshot 18" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/19.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/19.jpg' | relative_url }}" alt="Investigation screenshot 19" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/20.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/20.jpg' | relative_url }}" alt="Investigation screenshot 20" loading="lazy" decoding="async"></a></div>
-
-<div class="writeup-images image-grid"><a href="{{ '/assets/nitectf2026/21.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/21.jpg' | relative_url }}" alt="Investigation screenshot 21" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/22.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/22.jpg' | relative_url }}" alt="Investigation screenshot 22" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/23.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/23.jpg' | relative_url }}" alt="Investigation screenshot 23" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/24.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/24.jpg' | relative_url }}" alt="Investigation screenshot 24" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/25.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/25.jpg' | relative_url }}" alt="Investigation screenshot 25" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/26.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/26.jpg' | relative_url }}" alt="Investigation screenshot 26" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/27.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/27.jpg' | relative_url }}" alt="Investigation screenshot 27" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/28.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/28.jpg' | relative_url }}" alt="Investigation screenshot 28" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/29.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/29.jpg' | relative_url }}" alt="Investigation screenshot 29" loading="lazy" decoding="async"></a>
-<a href="{{ '/assets/nitectf2026/30.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/30.jpg' | relative_url }}" alt="Investigation screenshot 30" loading="lazy" decoding="async"></a></div>
-
+<figure class="report-panorama"><div class="challenge-panorama" data-panorama-src="/assets/panoramas/golden-leaf.jpg" data-panorama-title="Golden Leaf" data-panorama-source="Baidu Maps"><img class="panorama-preview" src="/assets/panoramas/golden-leaf.jpg" loading="lazy" alt="" aria-hidden="true"><button class="btn btn-subtle panorama-load" type="button"><span aria-hidden="true">↻</span> View 360° panorama</button><noscript><p>Enable JavaScript to explore the panorama.</p></noscript></div><figcaption><span>Drag to look around · Scroll to zoom</span><span>Source: Baidu Maps</span></figcaption></figure>
+<h4 id="golden-investigation" class="report-heading"><span>2.3.1</span> Investigation Approach</h4>
+<p>Here I tried to use the store&#x27;s name as a key to find the place. If you take a close look, you will notice that it is not Google Maps, it is Baidu Maps. That means that we should use it to solve this challenge.</p>
+<div class="report-figures report-streets"><figure class="report-figure "><a href="/assets/nitectf2026/18.jpg" data-zoom><img src="/assets/nitectf2026/18.jpg" width="1863" height="867" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/19.jpg" data-zoom><img src="/assets/nitectf2026/19.jpg" width="1911" height="873" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/20.jpg" data-zoom><img src="/assets/nitectf2026/20.jpg" width="1912" height="867" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure></div>
+<div class="report-figures report-signs"><figure class="report-figure "><a href="/assets/nitectf2026/21.jpg" data-zoom><img src="/assets/nitectf2026/21.jpg" width="374" height="248" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/22.jpg" data-zoom><img src="/assets/nitectf2026/22.jpg" width="448" height="355" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/23.jpg" data-zoom><img src="/assets/nitectf2026/23.jpg" width="814" height="815" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/24.jpg" data-zoom><img src="/assets/nitectf2026/24.jpg" width="284" height="96" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/25.jpg" data-zoom><img src="/assets/nitectf2026/25.jpg" width="1280" height="591" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/26.jpg" data-zoom><img src="/assets/nitectf2026/26.jpg" width="429" height="287" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/27.jpg" data-zoom><img src="/assets/nitectf2026/27.jpg" width="689" height="414" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/28.jpg" data-zoom><img src="/assets/nitectf2026/28.jpg" width="795" height="755" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/29.jpg" data-zoom><img src="/assets/nitectf2026/29.jpg" width="259" height="441" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure><figure class="report-figure "><a href="/assets/nitectf2026/30.jpg" data-zoom><img src="/assets/nitectf2026/30.jpg" width="594" height="617" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure></div>
 <p>What can we use as a clue to identify this place?</p>
-
 <p>I used this image.</p>
-
-<div class="writeup-images"><a href="{{ '/assets/nitectf2026/31.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/nitectf2026/31.jpg' | relative_url }}" alt="Investigation screenshot 31" loading="lazy" decoding="async"></a></div>
-
+<figure class="report-figure "><a href="/assets/nitectf2026/31.jpg" data-zoom><img src="/assets/nitectf2026/31.jpg" width="1863" height="867" loading="lazy" decoding="async" alt="Investigation screenshot"></a></figure>
 <p>If we use translator, we can find that ‘鑫泽宾馆’ is the name of hotel and ‘上品二部’ name of restaurant. Now we should use this information to try to find the place.</p>
-
 <p>Searching it gives us 5 results.</p>
-
-<p>鑫泽宾馆 （四川省成都市龍泉駅区同安路61号）</p>
-
-<p>鑫泽宾馆 （山西省忻州市繁峙県向陽南路付近）</p>
-
-<p>鑫泽宾馆 （浙江省金華市義烏市江東中路 江東沿街1幢1号）</p>
-
-<p>鑫泽宾馆 （河南省鄭州市金水区東里路10号）</p>
-
-<p>鑫泽宾馆 （山東省済南市章丘区下河街）</p>
-
+<ul class="report-candidates"><li>鑫泽宾馆 （四川省成都市龍泉駅区同安路61号）</li><li>鑫泽宾馆 （山西省忻州市繁峙県向陽南路付近）</li><li>鑫泽宾馆 （浙江省金華市義烏市江東中路 江東沿街1幢1号）</li><li>鑫泽宾馆 （河南省鄭州市金水区東里路10号）</li><li>鑫泽宾馆 （山東省済南市章丘区下河街）</li></ul>
 <p>After checking each of the five locations manually, I was able to identify the correct one. It was a simple approach, but it worked well for this challenge.</p>
-
-<h4>2.3.2 Final Result</h4>
-
+<div class="report-result">
+<h4 id="golden-result" class="report-heading"><span>2.3.2</span> Final Result</h4>
 <p>The right one is:</p>
-
-<p>鑫泽宾馆(城市综合体繁峙站店) [ link https://j.map.baidu.com/53/lHZM ]</p>
-
-<h2>3. Conclusion and Lessons Learned</h2>
-
+<p class="result-value">鑫泽宾馆(城市综合体繁峙站店) [ link <a href="https://j.map.baidu.com/53/lHZM" target="_blank" rel="noopener">https://j.map.baidu.com/53/lHZM</a> ]</p>
+</div>
+</section>
+<h2 id="conclusion" class="report-heading"><span>3.</span> Conclusion and Lessons Learned</h2>
 <p>I really enjoyed participating in niteCTF 2026. This competition helped me recognize my current weaknesses and understand which technical skills I need to improve.</p>
-
 <p>I mainly focused on OSINT, as I struggled to solve challenges from other categories on my own. However, I gained valuable experience and learned the importance of paying attention to small details and approaching each challenge from different perspectives.</p>
-
-<p>Overall, I'm happy that I had the opportunity to participate in such a great CTF, and I hope to achieve better results in future competitions.</p>
+<p>Overall, I&#x27;m happy that I had the opportunity to participate in such a great CTF, and I hope to achieve better results in future competitions.</p></div></div>
