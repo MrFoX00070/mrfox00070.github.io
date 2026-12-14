@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign current_lang = page.lang | default: 'ja' %}
-<div class="breadcrumbs"><a href="{{ '/' | append: current_lang | append '/' | relative_url }}">Home</a><span>/</span><a href="{{ '/' | append: current_lang | append '/notes/' | relative_url }}">Security Notes</a><span>/</span><span>{{ page.title }}</span></div>
+<div class="breadcrumbs"><a href="{{ '/' | append: current_lang | append: '/' | relative_url }}">Home</a><span>/</span><a href="{{ '/' | append: current_lang | append '/notes/' | relative_url }}">Security Notes</a><span>/</span><span>{{ page.title }}</span></div>
 <article class="post-article">
   <div class="eyebrow"><span class="eyebrow-line"></span> {{ page.note_type | upcase }} · {{ page.date | date: '%Y.%m.%d' }}</div>
   <h1>{{ page.title }}</h1>

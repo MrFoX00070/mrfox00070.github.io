@@ -41,3 +41,10 @@ permalink: /en/
     <div class="interest-row"><strong>Web Security / CTF</strong><span>Vulnerabilities and hands-on challenges</span></div>
   </div>
 </section>
+
+<section class="section">
+  <div class="section-heading"><span class="section-index">03 / ACHIEVEMENTS</span><h2>Achievements</h2></div>
+  <div class="section-content">
+    <article class="experience-item achievement-highlight"><div class="experience-year">2026</div><div><div class="experience-meta"><span class="chip">TEAM ACHIEVEMENT</span></div><h2>Hardening 2026 — Grand Prix</h2><p>Member of the team that won the Grand Prix.</p><p><a class="back-link" href="{{ '/en/experience/' | relative_url }}">View experience ↗</a></p></div></article>
+  </div>
+</section>

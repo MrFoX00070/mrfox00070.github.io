@@ -324,3 +324,27 @@ body {
  .section-heading h2 { font-size:19px; }
  .note-search { order:2; }
 }
+
+.resume-center { display:grid; place-items:center; min-height:65vh; padding:40px 0 80px; }
+.resume-card { width:min(620px,100%); text-align:center; padding:60px 28px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.resume-card .eyebrow { justify-content:center; }
+.resume-card .back-link { display:inline-block; margin-top:24px; }
+.experience-timeline { position:relative; border-left:1px solid var(--line); margin-left:10px; padding-left:27px; }
+.experience-timeline .experience-item { position:relative; }
+.experience-timeline .experience-item::before { content:""; position:absolute; left:-33px; top:40px; width:10px; height:10px; border-radius:50%; background:var(--accent-secondary); }
+.timeline-year { color:var(--accent-secondary); font-size:22px; }
+.achievement-highlight { margin-top:8px; }
+.challenge-panorama { width:100%; aspect-ratio:16/9; min-height:240px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); margin:18px 0 24px; }
+.panorama-message { padding:16px; color:var(--muted); }
+@media(max-width:480px) { .challenge-panorama { aspect-ratio:4/3; } .experience-timeline { padding-left:17px; } .experience-timeline .experience-item::before { left:-23px; } }
+
+.challenge-panorama { position:relative; margin-bottom:8px; }
+.panorama-load { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; cursor:pointer; z-index:1; }
+.panorama-credit,.post-body .image-caption { font-size:12px; color:var(--muted); }
+.post-body .image-caption { text-align:center; }
+.post-body h4 { color:var(--text); font-size:16px; margin:26px 0 12px; }
+.writeup-images { display:grid; gap:12px; margin:20px 0 8px; }
+.writeup-images a { display:block; text-align:center; }
+.writeup-images img { display:block; max-width:100%; max-height:720px; width:auto; height:auto; margin:0 auto; }
+.writeup-images.image-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); align-items:start; }
+.challenge-panorama .pnlm-about-msg { font-size:12px; }

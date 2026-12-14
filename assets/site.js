@@ -12,7 +12,7 @@ const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
 const noteItems = Array.from(document.querySelectorAll('[data-note-type]'));
 const noteSearch = document.querySelector('[data-note-search]');
 function filterNotes() {
-  if (!filterButtons.length) return;
+  if (!noteSearch && !filterButtons.length) return;
   const selected = filterButtons.find(btn => btn.getAttribute('aria-pressed') === 'true')?.dataset.filter || 'all';
   const query = (noteSearch?.value || '').trim().toLocaleLowerCase();
   let visible = 0;

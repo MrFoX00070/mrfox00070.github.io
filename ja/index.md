@@ -44,3 +44,10 @@ permalink: /ja/
     <div class="interest-row"><strong>Web Security / CTF</strong><span>脆弱性の仕組み・実践的な問題</span></div>
   </div>
 </section>
+
+<section class="section">
+  <div class="section-heading"><span class="section-index">03 / ACHIEVEMENTS</span><h2>主な実績</h2></div>
+  <div class="section-content">
+    <article class="experience-item achievement-highlight"><div class="experience-year">2026</div><div><div class="experience-meta"><span class="chip">TEAM ACHIEVEMENT</span></div><h2>Hardening 2026 — Grand Prix</h2><p>グランプリ受賞チームの一員として参加しました。</p><p><a class="back-link" href="{{ '/ja/experience/' | relative_url }}">活動を見る ↗</a></p></div></article>
+  </div>
+</section>
