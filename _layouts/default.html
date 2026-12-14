@@ -25,8 +25,8 @@
       <div class="header-right">
         <nav class="nav" aria-label="{% if site_lang == 'ja' %}メインナビゲーション{% else %}Main navigation{% endif %}">
           <a href="{{ '/' | append: site_lang | append: '/' | relative_url }}" {% if page.section == 'about' %}aria-current="page"{% endif %}><span class="nav-number">01.</span> About me</a>
-          <a href="{{ '/' | append: site_lang | append: '/experience/' | relative_url }}" {% if page.section == 'experience' %}aria-current="page"{% endif %}><span class="nav-number">02.</span> Experience</a>
-          <a href="{{ '/' | append: site_lang | append: '/notes/' | relative_url }}" {% if page.section == 'notes' %}aria-current="page"{% endif %}><span class="nav-number">03.</span> Security Notes</a>
+          <a href="{{ '/' | append: site_lang | append: '/experience/' | relative_url }}" {% if page.section == 'experience' and page.layout != 'writeup' %}aria-current="page"{% endif %}><span class="nav-number">02.</span> Experience</a>
+          <a href="{{ '/' | append: site_lang | append: '/notes/' | relative_url }}" {% if page.section == 'notes' or page.layout == 'writeup' %}aria-current="page"{% endif %}><span class="nav-number">03.</span> Security Notes</a>
           <a href="{{ '/' | append: site_lang | append: '/resume/' | relative_url }}" {% if page.section == 'resume' %}aria-current="page"{% endif %}><span class="nav-number">04.</span> {% if site_lang == 'ja' %}履歴書{% else %}Resume{% endif %}</a>
         </nav>
         <div class="nav-tools">
